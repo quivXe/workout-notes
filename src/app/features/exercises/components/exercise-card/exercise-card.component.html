@@ -1,0 +1,11 @@
+<div class="card bg-base-200 shadow-md">
+    <div class="card-body">
+        <h2 class="card-title">{{ exercise().name }}</h2>
+        <div class="">
+            @for(group of exercise().muscleGroups; track $index) {
+                <div class="badge">{{ group }}</div>
+            }
+        </div>
+        <p class="text-sm opacity-70">{{exercise().measurementType}}</p>
+    </div>
+</div>

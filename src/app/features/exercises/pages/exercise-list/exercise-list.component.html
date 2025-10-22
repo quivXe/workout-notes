@@ -1,0 +1,8 @@
+<div class="p-4">
+    <div class="flex flex-wrap gap-4">
+        @for(exercise of exercises$ | async; track exercise.id) {
+            <app-exercise-card [exercise]="exercise" class="min-w-1/5"></app-exercise-card>
+        }
+    </div>
+    <button class="btn btn-primary mt-4">Add new</button>
+</div>
