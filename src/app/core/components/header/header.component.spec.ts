@@ -1,23 +1,16 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { HeaderComponent } from './header.component';
+import { HeaderComponent, NAV_LINKS } from './header.component';
+import { render, screen } from '@testing-library/angular';
 
 describe('Header', () => {
-  let component: HeaderComponent;
-  let fixture: ComponentFixture<HeaderComponent>;
-
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [HeaderComponent]
-    })
-    .compileComponents();
-
-    fixture = TestBed.createComponent(HeaderComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  it('should create header', async () => {
+    const { fixture } = await render(HeaderComponent);
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
+  it('should render nav', async () => {
+    await render(HeaderComponent);
+    for (const link of NAV_LINKS) {
+      expect(screen.getAllByText(link.label)).toHaveSize(2); // both drawer and upper nav.
+    }
+  })
 });
