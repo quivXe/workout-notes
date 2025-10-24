@@ -1,0 +1,48 @@
+<div #sliderRef class="keen-slider w-full select-none">
+
+    @for (week of [prevWeek(), currWeek(), nextWeek()]; track $index) {
+        <div class="keen-slider__slide flex justify-center gap-2">
+            @for (day of week; track day) {
+            <button
+                (click)="selectDay(day, $index)"
+                [class.bg-primary]="isSelected($index)"
+                [class.text-primary-content]="isSelected($index)"
+                class="w-16 h-16 rounded-xl bg-base-200 flex flex-col items-center justify-center"
+            >
+                <span class="text-xs">{{ day | date:'EEE' }}</span>
+                <span class="text-lg font-bold">{{ day | date:'d' }}</span>
+            </button>
+            }
+        </div>
+    }
+  
+
+
+  <!-- <div class="keen-slider__slide flex justify-center gap-2">
+    @for (day of currWeek(); track day) {
+      <button
+        (click)="selectDay($index)"
+        [class.bg-primary]="isSelected($index)"
+        [class.text-primary-content]="isSelected($index)"
+        class="w-16 h-16 rounded-xl bg-base-200 flex flex-col items-center justify-center"
+      >
+        <span class="text-xs">{{ day | date:'EEE' }}</span>
+        <span class="text-lg font-bold">{{ day | date:'d' }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="keen-slider__slide flex justify-center gap-2">
+    @for (day of nextWeek(); track day) {
+      <button
+        (click)="selectDay($index)"
+        [class.bg-primary]="isSelected($index)"
+        [class.text-primary-content]="isSelected($index)"
+        class="w-16 h-16 rounded-xl bg-base-200 flex flex-col items-center justify-center"
+      >
+        <span class="text-xs">{{ day | date:'EEE' }}</span>
+        <span class="text-lg font-bold">{{ day | date:'d' }}</span>
+      </button>
+    }
+  </div> -->
+</div>

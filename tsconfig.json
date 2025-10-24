@@ -18,7 +18,7 @@
       "@mocks/*": ["./src/app/mocks/*"],
       "@features/*": ["./src/app/features/*"],
       "@core/*": ["./src/app/core/*"],
-      "@shared/*": ["./src/app/shared/*"],
+      "@shared/*": ["./src/app/shared/*"]
     }
   },
   "angularCompilerOptions": {
