@@ -10,7 +10,7 @@ describe('WeekSliderComponent', () => {
 
   it('should render slider based on initial date', async () => {
     const initialDate = new Date(2025, 9, 24);
-    await render(WeekSliderComponent, { inputs: { initialDate } });
+    await render(WeekSliderComponent, { inputs: { selectedDate: initialDate } });
 
     // every day in a week
     for (let day=20; day<28; day++) {
@@ -24,7 +24,8 @@ describe('WeekSliderComponent', () => {
   
   it('selected day should have bg-primary class and change on click', async () => {
     const initialDate = new Date(2025, 9, 24);
-    await render(WeekSliderComponent, { inputs: { initialDate } });
+
+    await render(WeekSliderComponent, { inputs: { selectedDate: initialDate } });
 
     const selectedDay = (await screen.findByText('24')).parentElement!;
     expect(selectedDay.classList.contains('bg-primary')).toBeTrue();

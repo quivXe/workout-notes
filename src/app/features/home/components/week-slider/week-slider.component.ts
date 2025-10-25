@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
-import { Component, ComponentRef, ElementRef, ViewChild, input, output, signal } from '@angular/core';
-import { addDays, setWeek, startOfWeek } from 'date-fns';
+import { Component, ComponentRef, ElementRef, Signal, ViewChild, computed, input, model, output, signal } from '@angular/core';
+import { addDays, isEqual, setWeek, startOfWeek } from 'date-fns';
 import KeenSlider, { KeenSliderInstance } from 'keen-slider';
 
 @Component({
@@ -16,11 +16,8 @@ export class WeekSliderComponent {
   @ViewChild('sliderRef') private readonly sliderRef!: ElementRef<HTMLElement>;
   slider?: KeenSliderInstance;
 
-  initialDate = input(new Date());
-  selectedChange = output<Date>();
-
-  selectedDate = new Date();
-  protected selectedDayIndex = 0;
+  selectedDate = model(new Date());
+  selectedChange = output<Date>(); // TODO: remove?
   
   protected readonly prevWeek = signal<Date[]>([]);
   protected readonly currWeek = signal<Date[]>([]);
@@ -30,7 +27,6 @@ export class WeekSliderComponent {
 
   constructor() {
     this.initWeeks(); 
-    this.initSelectedDay();
   }
 
   ngAfterViewInit() {
@@ -49,26 +45,17 @@ export class WeekSliderComponent {
   //   // this.selectDayIndex(index);
   // }
 
-  protected selectDay(day: Date, index: number) {
-    this.selectedDate = day;
-    this.selectedDayIndex = index;
+  protected selectDay(day: Date) {
+    this.selectedDate.set(day);
     this.selectedChange.emit(day);
   }
 
-  protected isSelected(index: number): boolean {
-    return this.selectedDayIndex === index
-  }
-
-  private initSelectedDay() {
-    const d = this.initialDate();
-    const weekDay = d.getDay();
-
-    this.selectedDate = d;
-    this.selectedDayIndex = weekDay === 7 ? 0 : weekDay-1;
+  protected isSelected(day: Date): boolean {
+    return isEqual(day, this.selectedDate());
   }
 
   private initWeeks() {
-    const currentStartOfWeek = startOfWeek(this.selectedDate, { weekStartsOn: 1 });
+    const currentStartOfWeek = startOfWeek(this.selectedDate(), { weekStartsOn: 1 });
     this.setWeeksByCurrentStartOfWeek(currentStartOfWeek);
   }
 

@@ -4,9 +4,9 @@
         <div class="keen-slider__slide flex justify-center gap-2">
             @for (day of week; track day) {
             <button
-                (click)="selectDay(day, $index)"
-                [class.bg-primary]="isSelected($index)"
-                [class.text-primary-content]="isSelected($index)"
+                (click)="selectDay(day)"
+                [class.bg-primary]="isSelected(day)"
+                [class.text-primary-content]="isSelected(day)"
                 class="w-16 h-16 rounded-xl bg-base-200 flex flex-col items-center justify-center"
             >
                 <span class="text-xs">{{ day | date:'EEE' }}</span>
