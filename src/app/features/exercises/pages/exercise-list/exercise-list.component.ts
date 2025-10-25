@@ -5,11 +5,11 @@ import { ExerciseCardComponent } from '@features/exercises/components/exercise-c
 
 @Component({
   selector: 'app-exercise-list',
-  imports: [AsyncPipe, ExerciseCardComponent],
+  imports: [ExerciseCardComponent],
   templateUrl: './exercise-list.component.html',
   styleUrl: './exercise-list.component.css'
 })
 export class ExerciseListComponent {
   private readonly exercisesService = inject(ExercisesService);
-  protected readonly exercises$ = this.exercisesService.getAll();
+  protected readonly exercises = this.exercisesService.getAll();
 }

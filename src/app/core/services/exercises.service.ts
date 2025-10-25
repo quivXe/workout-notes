@@ -1,14 +1,14 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Signal, signal } from '@angular/core';
 import { Exercise } from '@core/models/exercise.model';
 import { MOCK_EXERCISES } from '@mocks/exercises.mock';
-import { Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ExercisesService {
   
-  getAll(): Observable<Exercise[]> {
-    return of(MOCK_EXERCISES);
+  getAll(): Signal<Exercise[]> {
+    return signal<Exercise[]>(MOCK_EXERCISES);
   }
+  
 }

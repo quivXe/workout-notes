@@ -16,8 +16,6 @@ describe('ExercisesService', () => {
   });
 
   it('should return all exercises', () => {
-    service.getAll().subscribe(data => {
-      expect(data).toEqual(MOCK_EXERCISES);
-    })
+    expect(service.getAll()()).toEqual(MOCK_EXERCISES);
   })
 });
