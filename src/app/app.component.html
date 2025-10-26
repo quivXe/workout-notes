@@ -1,6 +1,7 @@
-<div class="grid grid-rows-[70px_auto] w-full">
-    <app-header></app-header>
-    <div class="">
-        <router-outlet></router-outlet>
-    </div>
+<div class="flex flex-col h-dvh bg-base-300">
+  <app-header class="shrink-0"></app-header>
+  
+  <main class="flex-1 overflow-y-auto max-sm:mb-16">
+    <router-outlet></router-outlet>
+  </main>
 </div>
