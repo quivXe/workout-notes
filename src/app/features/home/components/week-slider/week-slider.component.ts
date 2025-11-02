@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
-import { Component, ComponentRef, ElementRef, Signal, ViewChild, computed, input, model, output, signal } from '@angular/core';
-import { addDays, isEqual, setWeek, startOfWeek } from 'date-fns';
+import { ChangeDetectionStrategy, Component, ComponentRef, ElementRef, Signal, ViewChild, computed, input, model, output, signal } from '@angular/core';
+import { addDays, isEqual, isSameDay, setWeek, startOfWeek } from 'date-fns';
 import KeenSlider, { KeenSliderInstance } from 'keen-slider';
 
 @Component({
@@ -10,7 +10,8 @@ import KeenSlider, { KeenSliderInstance } from 'keen-slider';
   styleUrls: [
     '../../../../../../node_modules/keen-slider/keen-slider.min.css',
     './week-slider.component.css'
-  ]
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WeekSliderComponent {
   @ViewChild('sliderRef') private readonly sliderRef!: ElementRef<HTMLElement>;
@@ -34,6 +35,7 @@ export class WeekSliderComponent {
       loop: true,
       mode: 'snap',
       slides: { perView: 1, spacing: 0 },
+      initial: 1,
       slideChanged: s => this.updateWeeksAfterSlide(s),
     })
   }
@@ -51,7 +53,7 @@ export class WeekSliderComponent {
   }
 
   protected isSelected(day: Date): boolean {
-    return isEqual(day, this.selectedDate());
+    return isSameDay(day, this.selectedDate());
   }
 
   private initWeeks() {

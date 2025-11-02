@@ -1,6 +1,6 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { ExercisesService } from '@core/services/exercises.service';
+import { ExercisesService } from '@features/exercises/services/exercises.service';
 import { ExerciseCardComponent } from '@features/exercises/components/exercise-card/exercise-card.component';
 
 @Component({

@@ -1,5 +1,14 @@
 <div class="">
-    <app-week-slider></app-week-slider>
-    <h2>Choose workout</h2>
+    <app-week-slider [(selectedDate)]="selectedDate"></app-week-slider>
+    <h2>Workouts for: {{selectedDate() | date:'d.M'}}</h2>
+    @for(workout of workoutsWithGroupedExercises(); track workout.workoutId) {
+        <div class="">
+            <div class="divider"></div>
+            <app-workout-sets-list
+                [exercisesWithGroupedSets]="workout.exercises"
+                (exerciseSelected)="navigateToEditor($event)"
+            />
+        </div>
+    }
     
 </div>

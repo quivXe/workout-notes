@@ -1,5 +1,5 @@
 export interface Exercise {
-    id: number,
+    id: string,
     name: string,
     muscleGroups: string[],
     measurementType: "REPS" | "TIME"

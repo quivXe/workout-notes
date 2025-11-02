@@ -1,5 +1,5 @@
 import { Injectable, Signal, signal } from '@angular/core';
-import { Exercise } from '@core/models/exercise.model';
+import { Exercise } from '@features/exercises/models/exercise.model';
 import { MOCK_EXERCISES } from '@mocks/exercises.mock';
 
 @Injectable({

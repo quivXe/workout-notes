@@ -1,0 +1,13 @@
+<div class="p-4">
+    <div class="flex flex-wrap gap-4 items-stretch">
+        @for(groupedSets of exercisesWithGroupedSets(); track groupedSets.exerciseName) {
+            <app-workout-sets-card
+                [exerciseName]="groupedSets.exerciseName"
+                [sets]="groupedSets.sets"
+                (exerciseSelected)="selectExercise(groupedSets.exerciseId)"
+                class="min-w-1/5">
+            </app-workout-sets-card>
+        }
+        <button class="btn btn-outline btn-primary">Add new</button>
+    </div>
+</div>

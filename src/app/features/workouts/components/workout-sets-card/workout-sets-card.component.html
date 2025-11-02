@@ -1,0 +1,26 @@
+    <div class="card bg-base-100 shadow-sm mb-4 cursor-pointer" (click)="selectExercise()">
+      <div class="card-body p-3">
+        <h3 class="font-semibold">{{ exerciseName() }}</h3>
+        
+        <div class="mt-1 space-y-1 text-sm">
+          @for (set of sets(); track set.id) {
+            <div>
+              @switch (set.type) {
+                @case ('weightedReps') {
+                  {{ set.weight }} kg x{{ set.reps }} 
+                }
+                @case ('bodyweightReps') {
+                  {{ set.reps }} reps
+                }
+                @case ('weightedTimed') {
+                  {{ set.time }}s ({{ set.weight }} kg)
+                }
+                @case ('timed') {
+                  {{ set.time }}s
+                }
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>

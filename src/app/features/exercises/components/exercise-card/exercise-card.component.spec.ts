@@ -1,7 +1,7 @@
 import { MOCK_EXERCISES } from '@mocks/exercises.mock';
 import { ExerciseCardComponent } from './exercise-card.component';
 import { render, screen } from '@testing-library/angular';
-import { Exercise } from '@core/models/exercise.model';
+import { Exercise } from '@features/exercises/models/exercise.model';
 
 function renderCard(exercise: Exercise) {
   return render(ExerciseCardComponent, {

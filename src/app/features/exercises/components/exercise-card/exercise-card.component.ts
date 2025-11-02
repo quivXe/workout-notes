@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { Exercise } from '@core/models/exercise.model';
+import { Exercise } from '@features/exercises/models/exercise.model';
 
 @Component({
   selector: 'app-exercise-card',
