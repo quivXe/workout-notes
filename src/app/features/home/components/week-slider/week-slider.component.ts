@@ -26,11 +26,9 @@ export class WeekSliderComponent {
 
   private readonly centerIdx = 1;
 
-  constructor() {
-    this.initWeeks(); 
-  }
-
   ngAfterViewInit() {
+    this.initWeeks();
+    
     this.slider = new KeenSlider(this.sliderRef.nativeElement, {
       loop: true,
       mode: 'snap',
